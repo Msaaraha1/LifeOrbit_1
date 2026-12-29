@@ -1,0 +1,187 @@
+:root,
+html.dark,
+html[data-theme="dark"],
+body.dark {
+  color-scheme: dark;
+  --color-dark: 12 13 14;
+  --color-surface: 20 22 24;
+  --color-surface-card: 25 28 31;
+  --color-surface-elevated: 34 38 43;
+  --color-border: 40 44 50;
+  --color-border-subtle: 31 34 39;
+  --color-border-strong: 54 59 66;
+  --color-ink: 250 247 242;
+
+  --color-slate-50: 250 248 245;
+  --color-slate-100: 245 242 236;
+  --color-slate-200: 231 226 217;
+  --color-slate-300: 211 204 193;
+  --color-slate-400: 168 161 150;
+  --color-slate-500: 126 119 109;
+  --color-slate-600: 95 89 80;
+  --color-slate-700: 67 62 55;
+  --color-slate-800: 42 39 35;
+  --color-slate-900: 26 24 22;
+  --color-slate-950: 16 15 14;
+
+  --color-primary: 229 152 25;
+  --color-primary-hover: 200 126 10;
+  --color-primary-light: 248 194 104;
+
+  --color-secondary: 34 163 116;
+  --color-secondary-hover: 25 135 94;
+  --color-secondary-light: 66 209 155;
+
+  --color-accent: 222 100 55;
+  --color-emerald: 34 163 116;
+  --color-amber: 229 152 25;
+  --color-rose: 224 77 104;
+
+  --scrollbar-track: #0C0D0E;
+  --scrollbar-thumb: #282C32;
+  --scrollbar-thumb-hover: #433E37;
+  --glass-bg: rgba(20, 22, 24, 0.85);
+  --glass-border: rgba(250, 247, 242, 0.08);
+  --modal-backdrop: rgba(0, 0, 0, 0.72);
+  --selection-bg: rgba(229, 152, 25, 0.3);
+  --selection-color: #FAF7F2;
+}
+
+html.light,
+html[data-theme="light"],
+body.light {
+  color-scheme: light;
+  --color-dark: 246 243 238;
+  --color-surface: 255 255 255;
+  --color-surface-card: 242 237 229;
+  --color-surface-elevated: 235 228 217;
+  --color-border: 217 207 192;
+  --color-border-subtle: 229 221 209;
+  --color-border-strong: 196 184 166;
+  --color-ink: 30 26 22;
+
+  --color-slate-50: 25 22 19;
+  --color-slate-100: 36 32 27;
+  --color-slate-200: 47 42 35;
+  --color-slate-300: 70 63 54;
+  --color-slate-400: 95 87 75;
+  --color-slate-500: 114 104 91;
+  --color-slate-600: 146 135 121;
+  --color-slate-700: 217 207 192;
+  --color-slate-800: 229 221 209;
+  --color-slate-900: 242 237 229;
+  --color-slate-950: 246 243 238;
+
+  --color-primary: 196 123 9;
+  --color-primary-hover: 168 104 6;
+  --color-primary-light: 158 95 5;
+
+  --color-secondary: 23 133 94;
+  --color-secondary-hover: 18 107 75;
+  --color-secondary-light: 20 116 82;
+
+  --color-accent: 198 81 39;
+  --color-emerald: 23 133 94;
+  --color-amber: 180 111 7;
+  --color-rose: 201 54 82;
+
+  --scrollbar-track: #F6F3EE;
+  --scrollbar-thumb: #D1C7B8;
+  --scrollbar-thumb-hover: #B8AB98;
+  --glass-bg: rgba(255, 255, 255, 0.88);
+  --glass-border: rgba(30, 26, 22, 0.08);
+  --modal-backdrop: rgba(30, 26, 22, 0.34);
+  --selection-bg: rgba(196, 123, 9, 0.22);
+  --selection-color: #1E1A16;
+}
+
+@layer base {
+  * {
+    border-color: rgb(var(--color-border));
+  }
+  
+  html,
+  body {
+    overflow-x: clip;
+    background-color: rgb(var(--color-dark));
+    color: rgb(var(--color-ink));
+  }
+
+  body {
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    transition: background-color 0.2s cubic-bezier(0.16, 1, 0.3, 1), color 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  select option {
+    background-color: rgb(var(--color-surface));
+    color: rgb(var(--color-ink));
+  }
+
+  input,
+  textarea,
+  select {
+    color-scheme: inherit;
+  }
+
+  /* Force tabular numerals across all numbers, stats, and timestamps */
+  .tabular-nums, [data-tabular] {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+/* Polished Warm Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--scrollbar-track);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--scrollbar-thumb);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--scrollbar-thumb-hover);
+}
+
+/* Glass & Card Hairlines */
+.glass-panel {
+  background: var(--glass-bg);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--glass-border);
+}
+
+.modal-backdrop {
+  background-color: var(--modal-backdrop);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+}
+
+.hairline-card {
+  background: rgb(var(--color-surface));
+  border: 1px solid rgb(var(--color-border));
+  transition: border-color 0.2s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.hairline-card:hover {
+  border-color: rgb(var(--color-border-strong));
+}
+
+/* Focus styles with Honey Amber */
+*:focus-visible {
+  outline: 2px solid rgb(var(--color-primary));
+  outline-offset: 2px;
+}
+
+/* Selection */
+::selection {
+  background-color: var(--selection-bg);
+  color: var(--selection-color);
+}

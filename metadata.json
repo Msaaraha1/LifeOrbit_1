@@ -1,0 +1,8 @@
+{
+  "name": "LifeOrbit",
+  "description": "A holistic personal growth platform powered by Gemini. It manages daily routines, tracks habit adherence, discovers hidden skills through AI analysis, and provides tailored career path recommendations.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
